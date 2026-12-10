@@ -1,0 +1,71 @@
+{
+ "form_code": "WU-2",
+ "title": "WNIOSEK URLOPOWY",
+ "fields": {
+  "employer_name": {
+   "label": "Pracodawca",
+   "x-field-type": "name",
+   "section": "WNIOSEK"
+  },
+  "employee_full_name": {
+   "label": "Imię i nazwisko pracownika",
+   "x-field-type": "name",
+   "section": "WNIOSEK"
+  },
+  "employee_position": {
+   "label": "Stanowisko",
+   "x-field-type": "text",
+   "section": "WNIOSEK"
+  },
+  "employee_department": {
+   "label": "Komórka organizacyjna",
+   "x-field-type": "text",
+   "section": "WNIOSEK"
+  },
+  "leave_from": {
+   "label": "Urlop od dnia",
+   "x-field-type": "date",
+   "section": "WNIOSEK"
+  },
+  "leave_to": {
+   "label": "Urlop do dnia",
+   "x-field-type": "date",
+   "section": "WNIOSEK"
+  },
+  "leave_working_days": {
+   "label": "Liczba dni roboczych",
+   "x-field-type": "quantity",
+   "section": "WNIOSEK"
+  },
+  "substitute_full_name": {
+   "label": "Osoba zastępująca",
+   "x-field-type": "name",
+   "section": "WNIOSEK"
+  },
+  "approval_date": {
+   "label": "Data decyzji",
+   "x-field-type": "date",
+   "section": "DECYZJA PRZEŁOŻONEGO"
+  }
+ },
+ "checkboxes": {
+  "leave_annual": {
+   "label": "Rodzaj urlopu – wypoczynkowy"
+  },
+  "leave_on_demand": {
+   "label": "Rodzaj urlopu – na żądanie"
+  },
+  "leave_occasional": {
+   "label": "Rodzaj urlopu – okolicznościowy"
+  },
+  "leave_unpaid": {
+   "label": "Rodzaj urlopu – bezpłatny"
+  },
+  "approval_granted": {
+   "label": "Decyzja – wyrażam zgodę"
+  },
+  "approval_refused": {
+   "label": "Decyzja – nie wyrażam zgody"
+  }
+ }
+}

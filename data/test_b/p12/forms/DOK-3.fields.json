@@ -1,0 +1,109 @@
+{
+ "form_code": "DOK-3",
+ "title": "DEKLARACJA O WYSOKOŚCI OPŁATY ZA GOSPODAROWANIE ODPADAMI KOMUNALNYMI",
+ "fields": {
+  "authority_name": {
+   "label": "Nazwa organu",
+   "x-field-type": "name",
+   "section": "A. ORGAN WŁAŚCIWY DO ZŁOŻENIA DEKLARACJI"
+  },
+  "obligation_date": {
+   "label": "Data powstania obowiązku lub zmiany (dd.mm.rrrr)",
+   "x-field-type": "date",
+   "section": "B. OKOLICZNOŚCI ZŁOŻENIA DEKLARACJI"
+  },
+  "filer_last_name": {
+   "label": "Nazwisko",
+   "x-field-type": "name",
+   "section": "D. DANE SKŁADAJĄCEGO"
+  },
+  "filer_first_name": {
+   "label": "Pierwsze imię",
+   "x-field-type": "name",
+   "section": "D. DANE SKŁADAJĄCEGO"
+  },
+  "filer_pesel": {
+   "label": "Numer PESEL",
+   "x-field-type": "pesel",
+   "section": "D. DANE SKŁADAJĄCEGO"
+  },
+  "filer_phone": {
+   "label": "Telefon",
+   "x-field-type": "text",
+   "section": "D. DANE SKŁADAJĄCEGO"
+  },
+  "property_city": {
+   "label": "Miejscowość",
+   "x-field-type": "address",
+   "section": "E. ADRES NIERUCHOMOŚCI"
+  },
+  "property_street": {
+   "label": "Ulica",
+   "x-field-type": "address",
+   "section": "E. ADRES NIERUCHOMOŚCI"
+  },
+  "property_building_no": {
+   "label": "Nr domu",
+   "x-field-type": "address",
+   "section": "E. ADRES NIERUCHOMOŚCI"
+  },
+  "property_unit_no": {
+   "label": "Nr lokalu",
+   "x-field-type": "address",
+   "section": "E. ADRES NIERUCHOMOŚCI"
+  },
+  "property_postal_code": {
+   "label": "Kod pocztowy",
+   "x-field-type": "postal_code",
+   "section": "E. ADRES NIERUCHOMOŚCI"
+  },
+  "residents_count": {
+   "label": "Liczba osób zamieszkujących nieruchomość",
+   "x-field-type": "quantity",
+   "section": "F. WYSOKOŚĆ MIESIĘCZNEJ OPŁATY"
+  },
+  "fee_rate": {
+   "label": "Stawka opłaty (zł od osoby)",
+   "x-field-type": "amount",
+   "section": "F. WYSOKOŚĆ MIESIĘCZNEJ OPŁATY"
+  },
+  "fee_before_relief": {
+   "label": "Opłata przed zwolnieniem (liczba osób × stawka)",
+   "x-field-type": "amount",
+   "section": "F. WYSOKOŚĆ MIESIĘCZNEJ OPŁATY"
+  },
+  "relief_rate": {
+   "label": "Zwolnienie (zł od osoby)",
+   "x-field-type": "amount",
+   "section": "F. WYSOKOŚĆ MIESIĘCZNEJ OPŁATY"
+  },
+  "monthly_fee": {
+   "label": "Miesięczna opłata do zapłaty (zł)",
+   "x-field-type": "amount",
+   "section": "F. WYSOKOŚĆ MIESIĘCZNEJ OPŁATY"
+  }
+ },
+ "checkboxes": {
+  "declaration_first": {
+   "label": "Rodzaj deklaracji – pierwsza deklaracja"
+  },
+  "declaration_change": {
+   "label": "Rodzaj deklaracji – zmiana danych"
+  },
+  "declaration_correction": {
+   "label": "Rodzaj deklaracji – korekta deklaracji"
+  },
+  "filer_owner": {
+   "label": "Tytuł prawny – właściciel"
+  },
+  "filer_co_owner": {
+   "label": "Tytuł prawny – współwłaściciel"
+  },
+  "filer_manager": {
+   "label": "Tytuł prawny – zarządca nieruchomości"
+  },
+  "composting_yes": {
+   "label": "Kompostownik – kompostuję bioodpady w kompostowniku przydomowym"
+  }
+ }
+}

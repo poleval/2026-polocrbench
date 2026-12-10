@@ -1,0 +1,84 @@
+{
+ "form_code": "ZSM-7",
+ "title": "ZGŁOSZENIE SZKODY W MIENIU",
+ "fields": {
+  "policy_number": {
+   "label": "Numer polisy:",
+   "x-field-type": "case_ref",
+   "section": "I. DANE POLISY I UBEZPIECZAJĄCEGO"
+  },
+  "insured_full_name": {
+   "label": "Imię i nazwisko ubezpieczającego:",
+   "x-field-type": "name",
+   "section": "I. DANE POLISY I UBEZPIECZAJĄCEGO"
+  },
+  "insured_pesel": {
+   "label": "PESEL:",
+   "x-field-type": "pesel",
+   "section": "I. DANE POLISY I UBEZPIECZAJĄCEGO"
+  },
+  "insured_address": {
+   "label": "Adres zamieszkania:",
+   "x-field-type": "address",
+   "section": "I. DANE POLISY I UBEZPIECZAJĄCEGO"
+  },
+  "insured_phone": {
+   "label": "Telefon kontaktowy:",
+   "x-field-type": "text",
+   "section": "I. DANE POLISY I UBEZPIECZAJĄCEGO"
+  },
+  "event_date": {
+   "label": "Data zdarzenia:",
+   "x-field-type": "date",
+   "section": "II. INFORMACJE O ZDARZENIU"
+  },
+  "event_place": {
+   "label": "Miejsce zdarzenia (adres ubezpieczonego mieszkania):",
+   "x-field-type": "address",
+   "section": "II. INFORMACJE O ZDARZENIU"
+  },
+  "event_description": {
+   "label": "Opis okoliczności zdarzenia:",
+   "x-field-type": "text",
+   "section": "II. INFORMACJE O ZDARZENIU"
+  },
+  "estimated_loss": {
+   "label": "Szacunkowa wartość szkody:",
+   "x-field-type": "amount",
+   "section": "III. ROSZCZENIE"
+  },
+  "payout_account": {
+   "label": "Numer rachunku do wypłaty odszkodowania:",
+   "x-field-type": "iban",
+   "section": "III. ROSZCZENIE"
+  },
+  "signing_place": {
+   "label": "Miejscowość",
+   "x-field-type": "text",
+   "section": "III. ROSZCZENIE"
+  }
+ },
+ "checkboxes": {
+  "damage_flood": {
+   "label": "Rodzaj szkody: – zalanie"
+  },
+  "damage_fire": {
+   "label": "Rodzaj szkody: – pożar"
+  },
+  "damage_theft": {
+   "label": "Rodzaj szkody: – kradzież z włamaniem"
+  },
+  "damage_surge": {
+   "label": "Rodzaj szkody: – przepięcie"
+  },
+  "damage_other": {
+   "label": "Rodzaj szkody: – inne"
+  },
+  "police_notified_yes": {
+   "label": "Czy zdarzenie zgłoszono policji? – tak"
+  },
+  "police_notified_no": {
+   "label": "Czy zdarzenie zgłoszono policji? – nie"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "form_code": "WZN-1",
+ "title": "WNIOSEK O WYDANIE ZAŚWIADCZENIA O NIEZALEGANIU W PODATKACH LOKALNYCH",
+ "fields": {
+  "applicant_name": {
+   "label": "Imię i nazwisko / nazwa",
+   "x-field-type": "name",
+   "section": "WNIOSKODAWCA"
+  },
+  "applicant_pesel": {
+   "label": "PESEL",
+   "x-field-type": "pesel",
+   "section": "WNIOSKODAWCA"
+  },
+  "applicant_nip": {
+   "label": "NIP",
+   "x-field-type": "nip",
+   "section": "WNIOSKODAWCA"
+  },
+  "applicant_address": {
+   "label": "Adres",
+   "x-field-type": "address",
+   "section": "WNIOSKODAWCA"
+  },
+  "applicant_phone": {
+   "label": "Telefon",
+   "x-field-type": "text",
+   "section": "WNIOSKODAWCA"
+  },
+  "purpose_other_text": {
+   "label": "Inny cel (jaki):",
+   "x-field-type": "text",
+   "section": "PYTANIA"
+  },
+  "copies_count": {
+   "label": "3. Liczba egzemplarzy:",
+   "x-field-type": "quantity",
+   "section": "PYTANIA"
+  }
+ },
+ "checkboxes": {
+  "tax_property": {
+   "label": "1. Zaświadczenie ma dotyczyć podatku (można zaznaczyć kilka pól): – od nieruchomości"
+  },
+  "tax_agricultural": {
+   "label": "1. Zaświadczenie ma dotyczyć podatku (można zaznaczyć kilka pól): – rolnego"
+  },
+  "tax_forest": {
+   "label": "1. Zaświadczenie ma dotyczyć podatku (można zaznaczyć kilka pól): – leśnego"
+  },
+  "tax_vehicles": {
+   "label": "1. Zaświadczenie ma dotyczyć podatku (można zaznaczyć kilka pól): – od środków transportowych"
+  },
+  "purpose_tender": {
+   "label": "2. Cel wydania zaświadczenia: – postępowanie o udzielenie zamówienia publicznego"
+  },
+  "purpose_loan": {
+   "label": "2. Cel wydania zaświadczenia: – kredyt lub pożyczka"
+  },
+  "purpose_grant": {
+   "label": "2. Cel wydania zaświadczenia: – dotacja lub dofinansowanie"
+  },
+  "purpose_other": {
+   "label": "2. Cel wydania zaświadczenia: – inny cel"
+  },
+  "delivery_personal": {
+   "label": "4. Sposób odbioru: – osobiście w urzędzie"
+  },
+  "delivery_post": {
+   "label": "4. Sposób odbioru: – pocztą na adres wnioskodawcy"
+  },
+  "delivery_epuap": {
+   "label": "4. Sposób odbioru: – na skrzynkę ePUAP"
+  },
+  "fee_receipt_attached": {
+   "label": "5. Załącznik: – dowód zapłaty opłaty skarbowej"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "form_code": "KM-1",
+ "title": "WNIOSEK O WYDANIE KARTY MIESZKAŃCA",
+ "fields": {
+  "applicant_last_name": {
+   "label": "Nazwisko",
+   "x-field-type": "name",
+   "section": "A. DANE WNIOSKODAWCY"
+  },
+  "applicant_first_names": {
+   "label": "Imię (imiona)",
+   "x-field-type": "name",
+   "section": "A. DANE WNIOSKODAWCY"
+  },
+  "applicant_pesel": {
+   "label": "Numer PESEL",
+   "x-field-type": "pesel",
+   "section": "A. DANE WNIOSKODAWCY"
+  },
+  "address_street": {
+   "label": "Ulica",
+   "x-field-type": "address",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "address_building_no": {
+   "label": "Numer domu",
+   "x-field-type": "address",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "address_unit_no": {
+   "label": "Numer lokalu",
+   "x-field-type": "address",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "address_postal_code": {
+   "label": "Kod pocztowy",
+   "x-field-type": "postal_code",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "address_city": {
+   "label": "Miejscowość",
+   "x-field-type": "address",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "contact_phone": {
+   "label": "Telefon kontaktowy",
+   "x-field-type": "text",
+   "section": "B. ADRES ZAMIESZKANIA"
+  },
+  "family_children_count": {
+   "label": "Liczba dzieci objętych kartą rodzinną",
+   "x-field-type": "quantity",
+   "section": "C. RODZAJ KARTY"
+  }
+ },
+ "checkboxes": {
+  "card_personal": {
+   "label": "karta imienna"
+  },
+  "card_senior": {
+   "label": "karta seniora"
+  },
+  "card_family": {
+   "label": "karta rodzinna"
+  },
+  "statement_tax_residence": {
+   "label": "Oświadczam, że w zeznaniu podatkowym za ostatni rok wskazałem(-am) jako miejsce zamieszkania adres podany w części B."
+  },
+  "consent_newsletter": {
+   "label": "Wyrażam zgodę na otrzymywanie wiadomości o nowych ulgach dostępnych w ramach karty."
+  },
+  "pickup_office": {
+   "label": "odbiór osobisty w urzędzie"
+  },
+  "pickup_post": {
+   "label": "przesyłka na adres zamieszkania"
+  }
+ }
+}
