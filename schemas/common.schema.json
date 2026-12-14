@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/poleval/2026-polocrbench/main/schemas/common.schema.json",
+  "title": "PolOCRBench KIE: wspólne typy pól",
+  "description": "Liście mają x-field-type: klucz normalizacji i raportu F1 per typ pola, zgodnie z opisem oceny. null = pola nie ma w dokumencie. Opisy podają postać kanoniczną wartości w referencjach; ocena normalizuje wartości według typu pola, więc postać drukowana (np. NIP z kreskami, IBAN ze spacjami, stawka z %) jest liczona tak samo.",
+  "$defs": {
+    "text": {"type": ["string", "null"], "x-field-type": "text"},
+    "name": {"type": ["string", "null"], "x-field-type": "name", "description": "nazwa firmy / organu / imię i nazwisko"},
+    "date": {"type": ["string", "null"], "x-field-type": "date", "description": "ISO 8601 RRRR-MM-DD po normalizacji"},
+    "amount": {"type": ["string", "number", "null"], "x-field-type": "amount", "description": "kwota: cyfry, kropka dziesiętna, 2 miejsca, bez separatora tysięcy, minus dla korekt (np. \"-1234.50\")"},
+    "quantity": {"type": ["string", "number", "null"], "x-field-type": "quantity", "description": "ilość: liczba dziesiętna z kropką, bez zer końcowych (\"2\", \"0.5\")"},
+    "currency": {"type": ["string", "null"], "x-field-type": "currency", "description": "ISO 4217 (PLN, EUR, USD)"},
+    "vat_rate": {"type": ["string", "number", "null"], "x-field-type": "vat_rate", "description": "stawka VAT, postać kanoniczna: procent bez znaku % (23, 22, 8, 7, 5, 0) albo zw / np / oo"},
+    "nip": {"type": ["string", "null"], "x-field-type": "nip", "description": "postać kanoniczna: 10 cyfr, bez PL i myślników"},
+    "vat_eu": {"type": ["string", "null"], "x-field-type": "vat_eu", "description": "numer VAT UE innego kraju (z prefiksem kraju); postać kanoniczna: wielkie litery i cyfry bez spacji"},
+    "pesel": {"type": ["string", "null"], "x-field-type": "pesel", "description": "postać kanoniczna: 11 cyfr"},
+    "regon": {"type": ["string", "null"], "x-field-type": "regon", "description": "postać kanoniczna: 9 albo 14 cyfr"},
+    "krs": {"type": ["string", "null"], "x-field-type": "krs", "description": "postać kanoniczna: 10 cyfr z zerami wiodącymi"},
+    "iban": {"type": ["string", "null"], "x-field-type": "iban", "description": "postać kanoniczna: IBAN bez spacji; 26 cyfr bez prefiksu = rachunek polski, dopisujemy PL"},
+    "postal_code": {"type": ["string", "null"], "x-field-type": "postal_code", "description": "postać kanoniczna: 00-000"},
+    "case_ref": {"type": ["string", "null"], "x-field-type": "case_ref", "description": "znak sprawy / sygnatura / numer dokumentu: bez spacji wokół / . - , wielkie litery"},
+    "bool": {"type": ["boolean", "null"], "x-field-type": "bool"},
+    "address": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "street": {"type": ["string", "null"], "x-field-type": "address", "description": "nazwa ulicy / placu / alei bez prefiksu ul. / pl. / al."},
+        "building_no": {"type": ["string", "null"], "x-field-type": "address"},
+        "unit_no": {"type": ["string", "null"], "x-field-type": "address"},
+        "postal_code": {"$ref": "#/$defs/postal_code"},
+        "city": {"type": ["string", "null"], "x-field-type": "address"},
+        "country": {"type": ["string", "null"], "x-field-type": "address", "description": "ISO 3166-1 alfa-2; brak = PL domyślnie tylko gdy dokument nie podaje kraju"}
+      }
+    },
+    "party": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/name"},
+        "nip": {"$ref": "#/$defs/nip"},
+        "vat_eu": {"$ref": "#/$defs/vat_eu"},
+        "regon": {"$ref": "#/$defs/regon"},
+        "krs": {"$ref": "#/$defs/krs"},
+        "pesel": {"$ref": "#/$defs/pesel"},
+        "address": {"$ref": "#/$defs/address"}
+      }
+    },
+    "person": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "full_name": {"$ref": "#/$defs/name"},
+        "role": {"$ref": "#/$defs/text", "description": "funkcja / stanowisko, np. Prezes Zarządu, Kierownik Referatu"}
+      }
+    }
+  }
+}

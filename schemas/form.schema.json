@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/poleval/2026-polocrbench/main/schemas/form.schema.json",
+  "title": "PolOCRBench KIE: formularz (wypełniony)",
+  "description": "Formularze urzędowe i wnioski: identyfikacja szablonu + wartości pól. Klucze pól pochodzą z SŁOWNIKA SZABLONU (forms/<form_code>.fields.json, jeden na szablon, publikowany ze zbiorem), więc F1 liczy się po stałych kluczach, a nie po etykietach odczytanych z obrazu. Pole puste na formularzu = null; pole spoza słownika = błąd walidacji.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doc_type", "form_code", "fields"],
+  "properties": {
+    "doc_type": {"const": "form"},
+    "form_code": {"$ref": "common.schema.json#/$defs/case_ref", "description": "kod / symbol szablonu z dokumentu (np. „PIT-37(29)”, „ZAP-3”, „CEIDG-1”); dla szablonów bez kodu: id nadane w słowniku"},
+    "form_title": {"$ref": "common.schema.json#/$defs/text"},
+    "form_version": {"$ref": "common.schema.json#/$defs/case_ref"},
+    "filled_by_hand": {"$ref": "common.schema.json#/$defs/bool"},
+    "fields": {
+      "type": "object",
+      "x-match": "key",
+      "description": "wartości pól: klucz = id pola ze słownika szablonu; typ wartości (i normalizacja) też ze słownika (x-field-type pola)",
+      "additionalProperties": {"type": ["string", "number", "null"]}
+    },
+    "checkboxes": {
+      "type": ["object", "null"],
+      "x-match": "key",
+      "description": "pola wyboru: klucz = id ze słownika, wartość = zaznaczone (true / false)",
+      "additionalProperties": {"type": ["boolean", "null"], "x-field-type": "bool"}
+    },
+    "signature_present": {"$ref": "common.schema.json#/$defs/bool"},
+    "date_signed": {"$ref": "common.schema.json#/$defs/date"}
+  },
+  "$defs": {
+    "field_dictionary": {
+      "description": "Format pliku forms/<form_code>.fields.json: {form_code, title, fields: {id: {label, x-field-type, section}}, checkboxes: {id: {label}}}",
+      "type": "object",
+      "required": ["form_code", "fields"],
+      "properties": {
+        "form_code": {"type": "string"},
+        "title": {"type": "string"},
+        "fields": {"type": "object", "additionalProperties": {
+          "type": "object", "required": ["label", "x-field-type"],
+          "properties": {"label": {"type": "string"}, "x-field-type": {"type": "string"}, "section": {"type": "string"}}}},
+        "checkboxes": {"type": "object", "additionalProperties": {"type": "object", "properties": {"label": {"type": "string"}}}}
+      }
+    }
+  }
+}

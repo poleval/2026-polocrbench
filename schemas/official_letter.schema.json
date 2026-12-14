@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/poleval/2026-polocrbench/main/schemas/official_letter.schema.json",
+  "title": "PolOCRBench KIE: pismo urzędowe (w tym decyzja administracyjna)",
+  "description": "Pisma organów administracji i sądów: nadawca, adresat, znak sprawy, daty, rodzaj, podstawa prawna, termin, podpisujący. Decyzja / postanowienie = letter_type, z polami decision_*. Brak w dokumencie = null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doc_type", "letter_type", "sender", "case_ref", "letter_date"],
+  "properties": {
+    "doc_type": {"const": "official_letter"},
+    "letter_type": {"type": ["string", "null"], "x-field-type": "enum",
+      "enum": ["decision", "order", "summons", "notification", "information", "reply", "request", "certificate", "other", null],
+      "description": "decyzja / postanowienie / wezwanie / zawiadomienie / informacja / odpowiedź / wniosek / zaświadczenie / inne"},
+    "sender": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "authority_name": {"$ref": "common.schema.json#/$defs/name", "description": "pełna nazwa organu / urzędu z nagłówka"},
+        "unit": {"$ref": "common.schema.json#/$defs/name", "description": "komórka (wydział, referat), jeśli podana"},
+        "address": {"$ref": "common.schema.json#/$defs/address"},
+        "nip": {"$ref": "common.schema.json#/$defs/nip"},
+        "regon": {"$ref": "common.schema.json#/$defs/regon"},
+        "epuap": {"$ref": "common.schema.json#/$defs/case_ref", "description": "adres skrytki ePUAP"}
+      }
+    },
+    "recipient": {"$ref": "common.schema.json#/$defs/party"},
+    "case_ref": {"$ref": "common.schema.json#/$defs/case_ref", "description": "znak sprawy / sygnatura, np. „GK.6740.12.2026.AB”"},
+    "letter_date": {"$ref": "common.schema.json#/$defs/date"},
+    "letter_place": {"$ref": "common.schema.json#/$defs/text"},
+    "subject": {"$ref": "common.schema.json#/$defs/text", "description": "„dotyczy:” / „w sprawie:” bez tych słów"},
+    "legal_basis": {
+      "type": ["array", "null"],
+      "x-match": "set",
+      "description": "przywołane przepisy jako zbiór, każdy w postaci kanonicznej (normalizacja case_ref + skróty aktów, np. „art. 61 § 4 k.p.a.”)",
+      "items": {"type": "string", "x-field-type": "legal_ref"}
+    },
+    "deadline": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "date": {"$ref": "common.schema.json#/$defs/date", "description": "termin jako data, jeśli podana"},
+        "days": {"type": ["integer", "null"], "x-field-type": "int", "description": "termin w dniach („w terminie 14 dni”)"},
+        "action": {"$ref": "common.schema.json#/$defs/text", "description": "czego dotyczy termin (uzupełnienie braków, odwołanie…)"}
+      }
+    },
+    "decision_operative_part": {"$ref": "common.schema.json#/$defs/text", "description": "dla decyzji / postanowienia: pierwsze zdanie rozstrzygnięcia po „orzeka” / „postanawia”"},
+    "appeal_body": {"$ref": "common.schema.json#/$defs/name", "description": "organ odwoławczy z pouczenia"},
+    "signatory": {"$ref": "common.schema.json#/$defs/person"},
+    "attachments_count": {"type": ["integer", "null"], "x-field-type": "int"}
+  }
+}
