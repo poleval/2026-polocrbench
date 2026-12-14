@@ -74,19 +74,19 @@ Training data is available in [`data/train/`](data/train/), with 2,610 image–r
 
 Each directory includes `metadata.csv`, including source and license information. The data was imported from `slayerlabs/PolEvalDS` at commit `d698988d6eda96be0f77717f8ddc129160f5e5a7`; the source repository is private. File integrity can be checked from the repository root with `cd data && shasum -a 256 -c SHA256SUMS`.
 
-The released page counts describe image–reference pairs, including degraded variants, rather than unique source documents. The split sizes above remain planning targets. Evaluation scripts and baseline results are not yet included.
+The released page counts describe image–reference pairs, including degraded variants, rather than unique source documents. The split sizes above remain planning targets. Baseline results are not yet included.
 
 ## Evaluation
 
-Evaluation is designed to be fully automatic and deterministic, without LLM judges. The public evaluation script and submission format will be compatible with AmuEval.
+Evaluation is designed to be fully automatic and deterministic, without LLM judges. The evaluation code is in [`evaluation/`](evaluation/) (MIT); the submission format, metrics and normalization rules are in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md). An export to the AmuEval format is included (`evaluation/eksport_amueval.py`).
 
 | Subtask | Primary metric | Additional reporting and normalization |
 | --- | --- | --- |
 | A. Transcription | Character Error Rate (CER) | Word Error Rate (WER); NFC Unicode, whitespace, and quotation-mark normalization; additional edit-distance evaluation of Markdown structure, including headings and lists. |
 | B. Tables | Tree Edit Distance-based Similarity (TEDS) | TEDS-struct reported as an auxiliary metric. |
-| C. KIE | Field-level F1 | Exact match after normalization of dates, monetary amounts, NIP identifiers, and addresses; results reported by field type. |
+| C. KIE | Field-level F1 | Exact match after type-specific normalization (dates, amounts, identifiers such as NIP, PESEL and IBAN, VAT rates, names, addresses); text fields longer than 40 characters allow a normalized edit distance of up to 0.1 with identical digits; results reported by field type. |
 
-The aggregate score is the mean of the normalized subtask scores: **1 − CER**, **TEDS**, and **F1**. The main ranking uses Test B; Test A supports development. Participants may enter individual subtasks. Detailed handling of partial-subtask submissions and executable normalization rules will accompany the evaluation release.
+The aggregate score is the mean of the normalized subtask scores: **1 − CER**, **TEDS**, and **F1**. The main ranking uses Test B; Test A supports development. Participants may enter individual subtasks. The handling of partial-subtask submissions and the normalization rules are described in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md).
 
 ## Participation tracks
 
