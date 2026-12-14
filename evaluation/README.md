@@ -4,8 +4,8 @@ Scoring code for the PolOCRBench Polish OCR benchmark (subtasks A: page text, B:
 extraction). Evaluation is automatic and deterministic. The full evaluation rules (data layout, submission format,
 size limits, metrics, normalization) are in `EVALUATION.md`.
 
-License: MIT (see `LICENSE`). `teds.py` contains code derived from PubTabNet `src/metric.py` (Copyright 2020 IBM),
-which is licensed under the Apache License 2.0 (see `LICENSE-APACHE-2.0`); those parts remain under Apache-2.0.
+License: Apache License 2.0 (see `LICENSE` and `NOTICE`). `teds.py` contains code derived from PubTabNet
+`src/metric.py` (Copyright 2020 IBM), also licensed under the Apache License 2.0.
 
 ## Contents
 

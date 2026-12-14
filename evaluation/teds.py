@@ -1,7 +1,7 @@
-"""TEDS dla PolOCRBench (licencja MIT; części pochodzące z PubTabNet: Apache-2.0).
+"""TEDS dla PolOCRBench (licencja Apache-2.0).
 
 Portions derived from PubTabNet src/metric.py, Copyright 2020 IBM, licensed under the Apache License 2.0
-(see LICENSE-APACHE-2.0); modifications listed below.
+(see LICENSE and NOTICE); modifications listed below.
 
 Na podstawie implementacji referencyjnej PubTabNet (IBM, Apache-2.0, src/metric.py): drzewo HTML tabeli → APTED, koszt
 zmiany nazwy węzła td = znormalizowany Levenshtein treści komórek (tokeny = znaki), węzły z innym tag / colspan / rowspan

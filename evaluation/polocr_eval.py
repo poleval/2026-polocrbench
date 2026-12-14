@@ -1,4 +1,4 @@
-"""PolOCRBench: skrypt oceny (licencja MIT).
+"""PolOCRBench: skrypt oceny (licencja Apache-2.0).
 
 Format (propozycja, do uzgodnienia z organizatorami pod AmuEval): TSV bez nagłówka, wiersz = `page_id<TAB>wartość_JSON`.
   A: wartość = napis (Markdown strony).   B: napis HTML z jedną lub wieloma <table>.

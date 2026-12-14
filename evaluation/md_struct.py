@@ -1,4 +1,4 @@
-"""Pomocnicza metryka struktury Markdown dla A (MIT): sekwencja typów bloków → 1 − Levenshtein /
+"""Pomocnicza metryka struktury Markdown dla A (Apache-2.0): sekwencja typów bloków → 1 − Levenshtein /
 max(len). Typy: h1..h6, p, li (punktor), oli (numerowana), table (Markdown pipe albo HTML), code. Treść nie jest
 oceniana (to robi CER); tylko struktura i kolejność bloków.
 """

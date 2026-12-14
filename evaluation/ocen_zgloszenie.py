@@ -1,4 +1,4 @@
-"""PolOCRBench: ocena całego zgłoszenia na wydaniu w układzie buildu (MIT). Jedno polecenie od
+"""PolOCRBench: ocena całego zgłoszenia na wydaniu w układzie buildu (Apache-2.0). Jedno polecenie od
 katalogu zgłoszenia do wyniku łącznego; miary i reguły bez zmian: polocr_eval.py (A / B / C) + polocr_agregat.py.
 
 Wydanie (plan buildu): data/<split>/metadata.jsonl (page_id, subtasks,

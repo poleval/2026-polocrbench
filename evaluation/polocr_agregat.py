@@ -1,5 +1,5 @@
 """Wynik łączny PolOCRBench wg README organizatorów (poleval/2026-polocrbench, sekcja Evaluation): średnia
-znormalizowanych wyników podzadań 1 − CER (A), TEDS (B), F1 (C) (MIT).
+znormalizowanych wyników podzadań 1 − CER (A), TEDS (B), F1 (C) (Apache-2.0).
 
 Wejście: wydruki JSON polocr_eval.py dla podzadań, które zgłoszenie obejmuje (każdy podany najwyżej raz).
 Wyjście: JSON z wynikami podzadań (score = wartość już znormalizowana przez polocr_eval: 1 − CER / TEDS / F1),
