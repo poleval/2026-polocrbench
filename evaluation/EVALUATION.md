@@ -2,7 +2,7 @@
 
 Every rule below is implemented in the scoring code and covered by tests (`test_ocen_zgloszenie.py`,
 `test_polocr_eval.py`, `test_teds.py`, `test_kie_score.py`, `test_normalize_pl.py`). Evaluation is automatic and
-deterministic, without model-based judges. License: MIT.
+deterministic, without model-based judges. License: Apache-2.0.
 
 ## Data layout (release)
 

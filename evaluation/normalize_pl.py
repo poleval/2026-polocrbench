@@ -1,4 +1,4 @@
-"""Reguły normalizacji i metryki tekstowe PolOCRBench (licencja MIT).
+"""Reguły normalizacji i metryki tekstowe PolOCRBench (licencja Apache-2.0).
 
 Każda reguła ma testy w test_normalize_pl.py (oczekiwania zapisane przed implementacją). Wersja reguł: NORM_VERSION.
 Deterministyczne. Levenshtein z rapidfuzz (pin w requirements-lock.txt), z testem zgodności z implementacją w czystym

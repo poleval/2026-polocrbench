@@ -1,0 +1,5 @@
+PolOCRBench evaluation code
+Copyright 2026 Fabryka AI SlayerLabs
+
+teds.py contains code derived from PubTabNet (https://github.com/ibm-aur-nlp/PubTabNet),
+Copyright 2020 IBM, licensed under the Apache License 2.0.

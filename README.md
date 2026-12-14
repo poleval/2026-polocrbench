@@ -57,7 +57,7 @@ Test references are to be manually transcribed and independently checked twice. 
 
 Test B will include document types and degradations absent from the training set and Test A to assess generalization.
 
-The intended data license is **CC BY 4.0**; the evaluation code in [`evaluation/`](evaluation/) is released under the **MIT license**. Datasets are planned for publication under [SlayerLab on Hugging Face](https://huggingface.co/SlayerLab).
+The intended data license is **CC BY 4.0**; the evaluation code in [`evaluation/`](evaluation/) is released under the **Apache License 2.0**. Datasets are planned for publication under [SlayerLab on Hugging Face](https://huggingface.co/SlayerLab).
 
 ### Release status
 
@@ -78,7 +78,7 @@ The released page counts describe image–reference pairs, including degraded va
 
 ## Evaluation
 
-Evaluation is designed to be fully automatic and deterministic, without LLM judges. The evaluation code is in [`evaluation/`](evaluation/) (MIT); the submission format, metrics and normalization rules are in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md). An export to the AmuEval format is included (`evaluation/eksport_amueval.py`).
+Evaluation is designed to be fully automatic and deterministic, without LLM judges. The evaluation code is in [`evaluation/`](evaluation/) (Apache-2.0); the submission format, metrics and normalization rules are in [`evaluation/EVALUATION.md`](evaluation/EVALUATION.md). An export to the AmuEval format is included (`evaluation/eksport_amueval.py`).
 
 | Subtask | Primary metric | Additional reporting and normalization |
 | --- | --- | --- |

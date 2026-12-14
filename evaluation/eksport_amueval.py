@@ -1,4 +1,4 @@
-"""PolOCRBench: eksport kanonu wydania do układu AmuEval i powrót zgłoszenia (MIT).
+"""PolOCRBench: eksport kanonu wydania do układu AmuEval i powrót zgłoszenia (Apache-2.0).
 
 Kanon (jedyne źródło): plan buildu wydania, data/<split>/metadata.jsonl + refs/<split>/<page_id>.json.
 AmuEval to eksport z kanonu, nie druga konwencja; ocena zawsze idzie przez ocen_zgloszenie.py (te same miary).

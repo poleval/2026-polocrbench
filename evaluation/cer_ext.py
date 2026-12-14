@@ -1,4 +1,4 @@
-"""Rozszerzenia podzadania A (MIT): karta benchy OCR v0.1 §1 i §5 (antyteza 2),
+"""Rozszerzenia podzadania A (Apache-2.0): karta benchy OCR v0.1 §1 i §5 (antyteza 2),
 węzeł S-Pomiar (CER rozbity na stronę i dopasowane linie).
 
 Wszystko liczone per strona jako LICZNIKI addytywne, więc wynik korpusowy = suma liczników / suma mianowników,

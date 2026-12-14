@@ -1,4 +1,4 @@
-"""KIE-F1 PolOCRBench według schematów JSON (licencja MIT).
+"""KIE-F1 PolOCRBench według schematów JSON (licencja Apache-2.0).
 
 Jedyny scorer KIE. Schematy
 (`x-field-type`, `x-match`) są w katalogu schematów wydania (`schemas/`); reguły normalizacji = `normalize_pl.NORM`.
