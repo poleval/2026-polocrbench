@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/poleval/2026-polocrbench/main/schemas/contract.schema.json",
+  "title": "PolOCRBench KIE: umowa",
+  "description": "Umowy cywilnoprawne i o pracę: strony z rolami, daty, przedmiot, wynagrodzenie, okres. Pola wyciągane z nagłówka i paragrafów, bez interpretacji prawnej. Brak w dokumencie = null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doc_type", "contract_type", "conclusion_date", "parties"],
+  "properties": {
+    "doc_type": {"const": "contract"},
+    "contract_type": {"type": ["string", "null"], "x-field-type": "enum",
+      "enum": ["employment", "mandate", "specific_work", "lease", "rental", "sale", "loan", "services", "nda", "b2b", "annex", "other", null],
+      "description": "o pracę / zlecenie / o dzieło / dzierżawa / najem / sprzedaż / pożyczka / świadczenie usług / NDA / współpraca B2B / aneks / inna"},
+    "title": {"$ref": "common.schema.json#/$defs/text", "description": "tytuł z nagłówka, np. „UMOWA ZLECENIA nr 12/2026”"},
+    "number": {"$ref": "common.schema.json#/$defs/case_ref"},
+    "conclusion_date": {"$ref": "common.schema.json#/$defs/date", "description": "data zawarcia („zawarta w dniu …”)"},
+    "conclusion_place": {"$ref": "common.schema.json#/$defs/text"},
+    "parties": {
+      "type": "array",
+      "x-match": "role",
+      "description": "strony; dopasowanie po role (typ name: casefold), a przy powtórzonej roli po kolejności",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {"$ref": "common.schema.json#/$defs/name", "description": "rola jak w dokumencie, mianownik l.p.: Zleceniodawca, Zleceniobiorca, Wynajmujący, Pracodawca… (typ name: bez wielkości liter, bo nagłówki ról bywają WERSALIKAMI)"},
+          "party_kind": {"type": ["string", "null"], "x-field-type": "enum", "enum": ["natural_person", "legal_person", "sole_trader", "public_body", null]},
+          "party": {"$ref": "common.schema.json#/$defs/party"},
+          "representatives": {
+            "type": ["array", "null"],
+            "x-match": "order",
+            "items": {"$ref": "common.schema.json#/$defs/person"}
+          },
+          "id_document": {"$ref": "common.schema.json#/$defs/case_ref", "description": "seria i numer dowodu osobistego / paszportu, jeśli podane"}
+        }
+      }
+    },
+    "subject": {"$ref": "common.schema.json#/$defs/text", "description": "przedmiot umowy: pierwsze zdanie paragrafu „Przedmiot umowy”, bez numeru paragrafu"},
+    "remuneration": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {"$ref": "common.schema.json#/$defs/amount"},
+        "currency": {"$ref": "common.schema.json#/$defs/currency"},
+        "basis": {"type": ["string", "null"], "x-field-type": "enum", "enum": ["net", "gross", null], "description": "netto / brutto, jeśli dokument to podaje"},
+        "period": {"type": ["string", "null"], "x-field-type": "enum", "enum": ["one_off", "hourly", "daily", "monthly", "yearly", "per_unit", null]},
+        "amount_in_words": {"$ref": "common.schema.json#/$defs/text"}
+      }
+    },
+    "term": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "start_date": {"$ref": "common.schema.json#/$defs/date"},
+        "end_date": {"$ref": "common.schema.json#/$defs/date"},
+        "indefinite": {"$ref": "common.schema.json#/$defs/bool", "description": "na czas nieokreślony"},
+        "notice_period": {"$ref": "common.schema.json#/$defs/text", "description": "okres wypowiedzenia, jak w dokumencie („1 miesiąc”)"}
+      }
+    },
+    "payment_account": {"$ref": "common.schema.json#/$defs/iban"},
+    "governing_court": {"$ref": "common.schema.json#/$defs/name", "description": "sąd właściwy, jeśli wskazany"},
+    "signatures_present": {"$ref": "common.schema.json#/$defs/bool", "description": "czy na stronie są podpisy stron (odręczne albo opis podpisu elektronicznego)"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "doc_type": "form",
+ "form_code": "WNIOSEK-PRZYKLAD-1",
+ "form_title": "Wniosek o wydanie zaświadczenia",
+ "form_version": null,
+ "filled_by_hand": true,
+ "fields": {
+  "applicant_full_name": "Maria Przykładowa",
+  "applicant_pesel": null,
+  "applicant_postal_code": "30-001",
+  "application_date": "2026-10-12"
+ },
+ "checkboxes": {
+  "delivery_epuap": false,
+  "delivery_post": true
+ },
+ "signature_present": true,
+ "date_signed": "2026-10-12"
+}

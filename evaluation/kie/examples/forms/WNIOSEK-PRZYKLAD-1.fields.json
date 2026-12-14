@@ -1,0 +1,34 @@
+{
+ "form_code": "WNIOSEK-PRZYKLAD-1",
+ "title": "Wniosek o wydanie zaświadczenia (szablon przykładowy)",
+ "fields": {
+  "applicant_full_name": {
+   "label": "Imię i nazwisko wnioskodawcy",
+   "x-field-type": "name",
+   "section": "A"
+  },
+  "applicant_pesel": {
+   "label": "PESEL",
+   "x-field-type": "pesel",
+   "section": "A"
+  },
+  "applicant_postal_code": {
+   "label": "Kod pocztowy",
+   "x-field-type": "postal_code",
+   "section": "A"
+  },
+  "application_date": {
+   "label": "Data złożenia",
+   "x-field-type": "date",
+   "section": "C"
+  }
+ },
+ "checkboxes": {
+  "delivery_epuap": {
+   "label": "Doręczenie przez ePUAP"
+  },
+  "delivery_post": {
+   "label": "Doręczenie pocztą"
+  }
+ }
+}

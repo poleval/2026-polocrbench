@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/poleval/2026-polocrbench/main/schemas/invoice.schema.json",
+  "title": "PolOCRBench KIE: faktura",
+  "description": "Elementy faktury VAT wg art. 106e ustawy o VAT + praktyka (rachunek, płatność, KSeF). Pola, których dokument nie ma, = null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["doc_type", "invoice_type", "number", "issue_date", "seller", "buyer", "line_items", "totals"],
+  "properties": {
+    "doc_type": {"const": "invoice"},
+    "invoice_type": {"type": ["string", "null"], "x-field-type": "enum",
+      "enum": ["vat", "correction", "proforma", "advance", "final", "margin", "receipt_invoice", "other", null],
+      "description": "VAT / korygująca / pro forma / zaliczkowa / końcowa / VAT marża / uproszczona (paragon do 450 zł) / inna"},
+    "number": {"$ref": "common.schema.json#/$defs/case_ref", "description": "numer faktury"},
+    "ksef_number": {"$ref": "common.schema.json#/$defs/case_ref", "description": "numer KSeF, jeśli wydrukowany"},
+    "corrected_invoice_number": {"$ref": "common.schema.json#/$defs/case_ref", "description": "dla korekty: numer faktury korygowanej"},
+    "issue_date": {"$ref": "common.schema.json#/$defs/date"},
+    "sale_date": {"$ref": "common.schema.json#/$defs/date", "description": "data dokonania / zakończenia dostawy lub usługi"},
+    "issue_place": {"$ref": "common.schema.json#/$defs/text"},
+    "seller": {"$ref": "common.schema.json#/$defs/party"},
+    "buyer": {"$ref": "common.schema.json#/$defs/party"},
+    "recipient": {"$ref": "common.schema.json#/$defs/party", "description": "odbiorca, jeśli inny niż nabywca"},
+    "currency": {"$ref": "common.schema.json#/$defs/currency"},
+    "line_items": {
+      "type": "array",
+      "x-match": "line_no",
+      "description": "pozycje; dopasowanie ref ↔ pred po line_no, a bez line_no po kolejności",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "line_no": {"type": ["integer", "null"], "x-field-type": "int"},
+          "description": {"$ref": "common.schema.json#/$defs/text", "description": "nazwa towaru / usługi"},
+          "pkwiu_or_gtu": {"$ref": "common.schema.json#/$defs/case_ref"},
+          "unit": {"$ref": "common.schema.json#/$defs/text", "description": "j.m. (szt., kg, h, usł.)"},
+          "quantity": {"$ref": "common.schema.json#/$defs/quantity"},
+          "unit_price_net": {"$ref": "common.schema.json#/$defs/amount"},
+          "unit_price_gross": {"$ref": "common.schema.json#/$defs/amount"},
+          "discount": {"$ref": "common.schema.json#/$defs/amount"},
+          "net_amount": {"$ref": "common.schema.json#/$defs/amount"},
+          "vat_rate": {"$ref": "common.schema.json#/$defs/vat_rate"},
+          "vat_amount": {"$ref": "common.schema.json#/$defs/amount"},
+          "gross_amount": {"$ref": "common.schema.json#/$defs/amount"}
+        }
+      }
+    },
+    "vat_summary": {
+      "type": "array",
+      "x-match": "vat_rate",
+      "description": "zestawienie wg stawek; dopasowanie po vat_rate",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vat_rate": {"$ref": "common.schema.json#/$defs/vat_rate"},
+          "net_amount": {"$ref": "common.schema.json#/$defs/amount"},
+          "vat_amount": {"$ref": "common.schema.json#/$defs/amount"},
+          "gross_amount": {"$ref": "common.schema.json#/$defs/amount"}
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "net_amount": {"$ref": "common.schema.json#/$defs/amount"},
+        "vat_amount": {"$ref": "common.schema.json#/$defs/amount"},
+        "gross_amount": {"$ref": "common.schema.json#/$defs/amount", "description": "razem do zapłaty / wartość brutto"},
+        "amount_paid": {"$ref": "common.schema.json#/$defs/amount"},
+        "amount_due": {"$ref": "common.schema.json#/$defs/amount", "description": "pozostało do zapłaty"},
+        "amount_in_words": {"$ref": "common.schema.json#/$defs/text", "description": "słownie"}
+      }
+    },
+    "payment": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "method": {"type": ["string", "null"], "x-field-type": "enum",
+          "enum": ["transfer", "cash", "card", "cash_on_delivery", "compensation", "other", null],
+          "description": "przelew / gotówka / karta / pobranie / kompensata / inna"},
+        "due_date": {"$ref": "common.schema.json#/$defs/date", "description": "termin płatności, tylko gdy wydrukowany jako data"},
+        "due_days": {"type": ["integer", "null"], "x-field-type": "int", "description": "termin płatności, gdy wydrukowany jako liczba dni (np. „14 dni”); bez przeliczania na datę"},
+        "bank_account": {"$ref": "common.schema.json#/$defs/iban"},
+        "bank_name": {"$ref": "common.schema.json#/$defs/name"}
+      }
+    },
+    "annotations": {
+      "type": ["array", "null"],
+      "x-match": "set",
+      "description": "adnotacje ustawowe jako zbiór kodów",
+      "items": {"type": "string", "x-field-type": "enum",
+        "enum": ["split_payment", "reverse_charge", "cash_accounting", "self_billing", "margin_scheme", "vat_exempt"]}
+    }
+  }
+}
