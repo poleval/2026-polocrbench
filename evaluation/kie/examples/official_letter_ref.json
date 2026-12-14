@@ -1,0 +1,54 @@
+{
+ "doc_type": "official_letter",
+ "letter_type": "summons",
+ "sender": {
+  "authority_name": "Urząd Miasta Przykładowo",
+  "unit": "Wydział Gospodarki Komunalnej",
+  "address": {
+   "street": "Ratuszowa",
+   "building_no": "1",
+   "unit_no": null,
+   "postal_code": "00-001",
+   "city": "Przykładowo",
+   "country": null
+  },
+  "nip": null,
+  "regon": null,
+  "epuap": "/umprzyklad/SkrytkaESP"
+ },
+ "recipient": {
+  "name": "Przykładowa Firma sp. z o.o.",
+  "nip": null,
+  "vat_eu": null,
+  "regon": null,
+  "krs": null,
+  "pesel": null,
+  "address": {
+   "street": "Marszałkowska",
+   "building_no": "10",
+   "unit_no": "5",
+   "postal_code": "00-590",
+   "city": "Warszawa",
+   "country": null
+  }
+ },
+ "case_ref": "GK.6740.12.2026.AB",
+ "letter_date": "2026-10-05",
+ "letter_place": "Przykładowo",
+ "subject": "uzupełnienia wniosku o wydanie zezwolenia",
+ "legal_basis": [
+  "art. 64 § 2 k.p.a."
+ ],
+ "deadline": {
+  "date": null,
+  "days": 7,
+  "action": "uzupełnienie braków formalnych wniosku"
+ },
+ "decision_operative_part": null,
+ "appeal_body": null,
+ "signatory": {
+  "full_name": "Jan Przykładowy",
+  "role": "Naczelnik Wydziału"
+ },
+ "attachments_count": null
+}

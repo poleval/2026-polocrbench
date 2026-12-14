@@ -1,0 +1,76 @@
+{
+ "doc_type": "contract",
+ "contract_type": "mandate",
+ "title": "UMOWA ZLECENIA nr 12/2026",
+ "number": "12/2026",
+ "conclusion_date": "2026-10-01",
+ "conclusion_place": "Poznań",
+ "parties": [
+  {
+   "role": "Zleceniodawca",
+   "party_kind": "legal_person",
+   "party": {
+    "name": "Przykładowa Firma sp. z o.o.",
+    "nip": "0001234562",
+    "vat_eu": null,
+    "regon": null,
+    "krs": "0099999999",
+    "pesel": null,
+    "address": {
+     "street": "Marszałkowska",
+     "building_no": "10",
+     "unit_no": "5",
+     "postal_code": "00-590",
+     "city": "Warszawa",
+     "country": null
+    }
+   },
+   "representatives": [
+    {
+     "full_name": "Anna Nowak",
+     "role": "Prezes Zarządu"
+    }
+   ],
+   "id_document": null
+  },
+  {
+   "role": "Zleceniobiorca",
+   "party_kind": "natural_person",
+   "party": {
+    "name": "Piotr Zieliński",
+    "nip": null,
+    "vat_eu": null,
+    "regon": null,
+    "krs": null,
+    "pesel": null,
+    "address": {
+     "street": "Polna",
+     "building_no": "8",
+     "unit_no": null,
+     "postal_code": "60-101",
+     "city": "Poznań",
+     "country": null
+    }
+   },
+   "representatives": null,
+   "id_document": null
+  }
+ ],
+ "subject": "Zleceniobiorca zobowiązuje się do przygotowania dokumentacji technicznej systemu.",
+ "remuneration": {
+  "amount": "4000.00",
+  "currency": "PLN",
+  "basis": "gross",
+  "period": "one_off",
+  "amount_in_words": "cztery tysiące złotych"
+ },
+ "term": {
+  "start_date": "2026-10-01",
+  "end_date": "2026-11-30",
+  "indefinite": false,
+  "notice_period": null
+ },
+ "payment_account": null,
+ "governing_court": null,
+ "signatures_present": true
+}

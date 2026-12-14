@@ -1,0 +1,40 @@
+{
+  "doc_type": "invoice",
+  "invoice_type": "vat",
+  "number": "FV/2026/10/0042",
+  "ksef_number": null,
+  "corrected_invoice_number": null,
+  "issue_date": "2026-10-13",
+  "sale_date": "2026-10-10",
+  "issue_place": "Warszawa",
+  "seller": {
+    "name": "Przykładowa Firma sp. z o.o.",
+    "nip": "0001234562",
+    "vat_eu": null,
+    "regon": null,
+    "krs": "0099999999",
+    "pesel": null,
+    "address": {"street": "Marszałkowska", "building_no": "10", "unit_no": "5", "postal_code": "00-590", "city": "Warszawa", "country": null}
+  },
+  "buyer": {
+    "name": "Jan Kowalski Usługi Remontowe",
+    "nip": "0006543210",
+    "vat_eu": null,
+    "regon": null,
+    "krs": null,
+    "pesel": null,
+    "address": {"street": "Długa", "building_no": "3", "unit_no": null, "postal_code": "31-147", "city": "Kraków", "country": null}
+  },
+  "recipient": null,
+  "currency": "PLN",
+  "line_items": [
+    {"line_no": 1, "description": "Usługa konsultingowa – październik", "pkwiu_or_gtu": null, "unit": "h", "quantity": "10", "unit_price_net": "150.00", "unit_price_gross": null, "discount": null, "net_amount": "1500.00", "vat_rate": "23", "vat_amount": "345.00", "gross_amount": "1845.00"},
+    {"line_no": 2, "description": "Licencja oprogramowania", "pkwiu_or_gtu": null, "unit": "szt.", "quantity": "1", "unit_price_net": "500.00", "unit_price_gross": null, "discount": null, "net_amount": "500.00", "vat_rate": "23", "vat_amount": "115.00", "gross_amount": "615.00"}
+  ],
+  "vat_summary": [
+    {"vat_rate": "23", "net_amount": "2000.00", "vat_amount": "460.00", "gross_amount": "2460.00"}
+  ],
+  "totals": {"net_amount": "2000.00", "vat_amount": "460.00", "gross_amount": "2460.00", "amount_paid": "0.00", "amount_due": "2460.00", "amount_in_words": "dwa tysiące czterysta sześćdziesiąt złotych 00/100"},
+  "payment": {"method": "transfer", "due_date": "2026-10-27", "due_days": null, "bank_account": "PL94000000001234567890123456", "bank_name": "Bank Przykładowy S.A."},
+  "annotations": ["split_payment"]
+}
