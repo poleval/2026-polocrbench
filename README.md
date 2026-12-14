@@ -57,7 +57,7 @@ Test references are to be manually transcribed and independently checked twice. 
 
 Test B will include document types and degradations absent from the training set and Test A to assess generalization.
 
-The intended data license is **CC BY 4.0**; evaluation scripts are intended to use the **MIT license**. Datasets are planned for publication under [SlayerLab on Hugging Face](https://huggingface.co/SlayerLab).
+The intended data license is **CC BY 4.0**; the evaluation code in [`evaluation/`](evaluation/) is released under the **MIT license**. Datasets are planned for publication under [SlayerLab on Hugging Face](https://huggingface.co/SlayerLab).
 
 ### Release status
 

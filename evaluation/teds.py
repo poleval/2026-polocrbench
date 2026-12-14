@@ -1,11 +1,14 @@
-"""TEDS dla PolOCRBench (licencja MIT).
+"""TEDS dla PolOCRBench (licencja MIT; części pochodzące z PubTabNet: Apache-2.0).
+
+Portions derived from PubTabNet src/metric.py, Copyright 2020 IBM, licensed under the Apache License 2.0
+(see LICENSE-APACHE-2.0); modifications listed below.
 
 Na podstawie implementacji referencyjnej PubTabNet (IBM, Apache-2.0, src/metric.py): drzewo HTML tabeli → APTED, koszt
 zmiany nazwy węzła td = znormalizowany Levenshtein treści komórek (tokeny = znaki), węzły z innym tag / colspan / rowspan
 = 1. Zmiany wobec oryginału (zapisane, każda z testem): (1) treść komórek po norm_text (NFC, NBSP itd.); (2) thead /
 tbody / tfoot usuwane; (3) wynik przycięty do [0, 1]; (4) strona z wieloma tabelami: dopasowanie węgierskie po TEDS,
 wynik = suma TEDS par / max(#pred, #ref) (PubTabNet bierze tylko pierwszą tabelę); (5) bez zależności distance /
-parallel / tqdm; (6) wrogie wyjście modelu ): deklaracja XML zdjęta, dokument nieparsowalny = brak
+parallel / tqdm; (6) wrogie wyjście modelu: deklaracja XML zdjęta, dokument nieparsowalny = brak
 tabeli, colspan / rowspan spoza 1..1000 = 1, tabela predykcji z węzłami > 2 × ref + 200 = TEDS 0 bez APTED (APTED jest
 sześcienny; górna granica TEDS takiej pary i tak < 0,5), najwyżej 2 × #ref + 5 tabel predykcji wchodzi do dopasowania
 (reszta = 0, mianownik bez zmian).
